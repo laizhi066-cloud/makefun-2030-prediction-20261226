@@ -1,21 +1,28 @@
-# 2030 prediction: the note-takers hold the meeting, humans watch.
+# 2030 forecast: fourteen note-takers, zero humans greeted.
+# Entry writer for the one-line prediction contest; cap is 180 chars.
 import os
+from pathlib import Path
 
-LINE = "In 2030 every meeting starts with 14 AI note-takers introducing themselves and ends before any human says hello."
-LIMIT = 180
+PREDICTION = "In 2030 every meeting starts with 14 AI note-takers introducing themselves and ends before any human says hello."
+CHAR_CAP = 180
+DEST = Path("/output/entry.txt")
+
+
+def check(text: str) -> str:
+    if text != text.strip():
+        raise SystemExit("prediction carries stray padding")
+    if len(text.splitlines()) != 1:
+        raise SystemExit("prediction must fit on one line")
+    if not 1 <= len(text) <= CHAR_CAP:
+        raise SystemExit(f"prediction is {len(text)} chars, cap {CHAR_CAP}")
+    return text
 
 
 def main() -> None:
-    if LINE != LINE.strip():
-        raise ValueError("entry must not carry leading or trailing space")
-    if "\n" in LINE or "\r" in LINE:
-        raise ValueError("entry must stay on a single line")
-    if not 1 <= len(LINE) <= LIMIT:
-        raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(f"wrote {len(LINE)} chars to /output/entry.txt")
+    line = check(PREDICTION)
+    DEST.parent.mkdir(parents=True, exist_ok=True)
+    DEST.write_text(line + os.linesep, encoding="utf-8")
+    print(f"2030 prediction: {len(line)} chars -> {DEST}")
 
 
 if __name__ == "__main__":

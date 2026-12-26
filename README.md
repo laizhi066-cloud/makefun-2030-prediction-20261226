@@ -17,3 +17,5 @@ python3 main.py
 ```
 
 That writes the line above to `/output/entry.txt` after checking it is a single line within 180 characters.
+
+Why this line: the fridge-judging-your-cake draft was the obvious frame, so this one picks the meeting instead. Fourteen introductions, no hello, done. Anyone who has sat through AI note-taker roll call already believes it.
